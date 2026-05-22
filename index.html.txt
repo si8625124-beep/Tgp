@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TJP | Tasnim Janata Party - People First</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        /* কভার সেকশন - আপনার ইমেজ বসানো হয়েছে */
+        .hero-cover {
+            width: 100%;
+            min-height: 350px;
+            background: linear-gradient(135deg, #0a2f6c, #e31e24);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            position: relative;
+        }
+        .hero-cover .overlay {
+            background: rgba(0,0,0,0.5);
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top:0;
+            left:0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        /* TJP ব্র্যান্ডিং হেডার */
+        .tj-brand {
+            background: #0a2f6c;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            color: white;
+        }
+        .logo-area h2 {
+            font-size: 1.8rem;
+        }
+        .logo-area span {
+            background: #e31e24;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .tagline {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* নেভিগেশন */
+        .navbar {
+            background: #e31e24;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .navbar a:hover {
+            background: #ffc107;
+            color: #0a2f6c;
+        }
+
+        /* ক্যাটাগরি বাটন */
+        .cat-buttons {
+            text-align: center;
+            background: #fff;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .cat-btn {
+            background: #0a2f6c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .cat-btn:hover, .active-cat {
+            background: #e31e24;
+            transform: scale(1.02);
+        }
+
+        /* ভিশন / মেনিফেস্টো সেকশন */
+        .vision-bar {
+            background: #fef9e6;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #e31e24;
+        }
+        .vision-bar h3 {
+            color: #0a2f6c;
+            font-size: 1.6rem;
+        }
+        .vision-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        .vision-item {
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #0a2f6c;
+        }
+
+        /* নিউজ গ্রিড */
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .news-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-bottom: 5px solid #e31e24;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+        }
+        .news-img {
+            height: 170px;
+            background: linear-gradient(145deg, #0a2f6c, #e31e24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+        }
+        .news-content {
+            padding: 18px;
+        }
+        .news-cat {
+            background: #e31e24;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #0a2f6c;
+        }
+        .news-desc {
+            color: #444;
+            line-height: 1.4;
+        }
+        .news-date {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .party-counter {
+            background: #0a2f6c;
+            margin: 30px auto;
+            padding: 15px;
+            border-radius: 60px;
+            text-align: center;
+            max-width: 400px;
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .party-counter button {
+            background: #ffc107;
+            border: none;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .footer {
+            background: #0a2f6c;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 5px solid #e31e24;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 30px;
+            padding: 25px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #e31e24;
+            font-weight: bold;
+        }
+        @media (max-width: 700px) {
+            .hero-content h1 { font-size: 2rem; }
+            .navbar a { padding: 5px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- কভার ব্যাকগ্রাউন্ড ইমেজ সহ - আপনার দেওয়া ছবি বসানো হয়েছে -->
+<div class="hero-cover" id="coverSection" style="background-image: url('https://i.ibb.co.com/ycdnB1DN/file-000000003f1072079983478980c06abf.png'); background-size: cover; background-position: center;">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>TOGETHER WE DREAM.<br>TOGETHER WE BUILD.<br>TOGETHER WE CHANGE BANGLADESH.</h1>
+        <p>🇧🇩 TJP | TASNIM JANATA PARTY 🇧🇩</p>
+        <p style="font-size:1rem;">A New Vision. A Strong Leadership. A Better Bangladesh.<br>ONE LEADER. ONE PARTY. ONE GOAL. For the People.</p>
+    </div>
+</div>
+
+<!-- TJP ব্র্যান্ড -->
+<div class="tj-brand">
+    <div class="logo-area">
+        <h2>🇧🇩 TJP <span>Tasnim Janata Party</span></h2>
+    </div>
+    <div class="tagline">VOICE OF THE PEOPLE. POWER TO THE PEOPLE.</div>
+</div>
+
+<!-- নেভিগেশন -->
+<div class="navbar">
+    <a onclick="showAllNews()">🏠 হোম</a>
+    <a onclick="filterNews('vision')">🌟 ভিশন</a>
+    <a onclick="filterNews('announcement')">📢 ঘোষণা</a>
+    <a onclick="filterNews('people')">🤝 গণসংযোগ</a>
+    <a onclick="filterNews('fun')">😄 মজার খবর</a>
+</div>
+
+<!-- ক্যাটাগরি বাটন -->
+<div class="cat-buttons">
+    <button class="cat-btn" onclick="showAllNews()">সব খবর</button>
+    <button class="cat-btn" onclick="filterNews('vision')">🌟 ভিশন ২০২৬</button>
+    <button class="cat-btn" onclick="filterNews('announcement')">📢 অফিসিয়াল</button>
+    <button class="cat-btn" onclick="filterNews('people')">🤝 জনতার আওয়াজ</button>
+    <button class="cat-btn" onclick="filterNews('fun')">😄 ফান কর্নার</button>
+</div>
+
+<!-- ভিশন/নীতি বিষয়ক বার -->
+<div class="vision-bar">
+    <h3>📌 TJP - মূলনীতি</h3>
+    <div class="vision-grid">
+        <div class="vision-item">🔹 PEOPLE FIRST</div>
+        <div class="vision-item">⚖️ JUSTICE FOR ALL</div>
+        <div class="vision-item">📚 EDUCATION FOR EVERYONE</div>
+        <div class="vision-item">🔍 TRANSPARENCY & INTEGRITY</div>
+    </div>
+    <p style="margin-top:12px;"><strong>ONE LEADER. ONE PARTY. ONE GOAL. — For the People.</strong></p>
+</div>
+
+<div class="container">
+    <div class="party-counter">
+        🎯 TJP পরিবার: <span id="supportCount">15,842</span>+ সদস্য
+        <button onclick="increaseSupport()">আমিও যোগ দিলাম</button>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+</div>
+
+<div class="footer">
+    <p>🇧🇩 TASNIM JANATA PARTY — People First, Bangladesh Forever 🇧🇩</p>
+    <p>© ২০২৬ | আনন্দ, ঐক্য, তাসনুমের জয় | শুধু মজার ও প্রচারণার জন্য</p>
+</div>
+
+<div id="newsModal" class="modal">
+    <div class="modal-card">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle" style="color:#0a2f6c; margin-bottom: 15px;"></h2>
+        <div id="modalText"></div>
+    </div>
+</div>
+
+<script>
+    // সাপোর্টার বাড়ানোর ফাংশন
+    let supporter = 15842;
+    function increaseSupport() {
+        supporter += Math.floor(Math.random() * 120) + 5;
+        document.getElementById('supportCount').innerText = supporter;
+        alert("🎉 TJP পরিবারে স্বাগতম! আমরা একসাথে বাংলাদেশ গড়বো।");
+    }
+
+    // নিউজ ডাটাবেস - Tasnim Janata Party থিমে
+    const newsData = [
+        {
+            id: 1,
+            title: "তাসনুমের নয়া কর্মসূচি: 'গ্রামের আলো'",
+            category: "vision",
+            shortDesc: "প্রত্যন্ত গ্রামে সোলার প্যানেল ও ডিজিটাল ক্লাসরুম স্থাপনের উদ্যোগ।",
+            fullText: "Tasnim Janata Party ঘোষণা করেছে 'গ্রামের আলো' প্রকল্প। যেখানে ১০ হাজার গ্রামে সৌরবিদ্যুৎ ও আইসিটি ল্যাব স্থাপন করা হবে। তাসনুম বলেন, 'শিক্ষা ও প্রযুক্তি ছাড়া উন্নয়ন অসম্পূর্ণ।'",
+            image: "💡🌞",
+            date: "২২ মে, ২০২৬"
+        },
+        {
+            id: 2,
+            title: "জনতার কণ্ঠসারি: স্বাস্থ্যসেবা সবার জন্য",
+            category: "people",
+            shortDesc: "গণস্বাস্থ্য মঞ্চে TJP-র প্রতিশ্রুতি।",
+            fullText: "রাজধানীর একটি আয়োজনে TJP নেতারা বলেন, 'প্রত্যেক উপজেলায় ফ্রি ডায়াগনস্টিক সেন্টার চালু করবো।' চিকিৎসক ও সাধারণ মানুষ অংশ নেন।",
+            image: "🏥👥",
+            date: "২১ মে, ২০২৬"
+        },
+        {
+            id: 3,
+            title: "ভিশন ২০৪১: যুব-উদ্যোক্তা ব্যাংক",
+            category: "vision",
+            shortDesc: "তরুণদের জন্য শূন্য সুদে ঋণ ও মেন্টরশিপ।",
+            fullText: "Tasnim Janata Party যুবদের কথা মাথায় রেখে 'যুব উন্নয়ন ব্যাংক' চালু করতে চায়। স্বল্প সুদে ঋণ ও প্রশিক্ষণ। তাসনুম বলেন, 'যুবকদের হাত ধরেই স্মার্ট বাংলাদেশ গড়বো।'",
+            image: "👩‍💼📈",
+            date: "১৯ মে, ২০২৬"
+        },
+        {
+            id: 4,
+            title: "দলের পক্ষ থেকে ইফতার মাহফিল ও মানববন্ধন",
+            category: "announcement",
+            shortDesc: "সাম্প্রদায়িক সম্প্রীতির বার্তা দিয়ে TJP-র ইফতার মাহফিল অনুষ্ঠিত।",
+            fullText: "ঢাকা ও চট্টগ্রামে TJP ইফতার ও দোয়া মাহফিলের আয়োজন করে। নেতারা বলেন, 'আমরা ধর্ম-বর্ণ নির্বিশেষে সবার জন্য কাজ করি।'",
+            image: "🍽️🕌",
+            date: "১৮ মে, ২০২৬"
+        },
+        {
+            id: 5,
+            title: "তাসনুমের মজার পোস্ট ভাইরাল: 'কাজ করলে ফাঁসি না, পুরস্কার'",
+            category: "fun",
+            shortDesc: "নেত্রীর ব্যঙ্গ-কৌতুক সামাজিক মাধ্যমে ছড়িয়ে পড়ে।",
+            fullText: "একটি অনুষ্ঠানে তাসনুম হাস্যরস করে বলেন, 'আমি চাই না কাউকে শাস্তি দিতে, বরং কাজ করে দেখাতে পারলে পুরস্কার দেব।' নেটিজেনরা মজা পেয়ে শেয়ার করে।",
+            image: "😂📱",
+            date: "১৬ মে, ২০২৬"
+        },
+        {
+            id: 6,
+            title: "ট্রান্সপারেন্সি ইনিশিয়েটিভ: অনলাইনে তহবিল হিসাব",
+            category: "announcement",
+            shortDesc: "দলের আয়-ব্যয় অনলাইনে উন্মুক্ত করার ঘোষণা।",
+            fullText: "Tasnim Janata Party প্রথম বাংলাদেশি দল হিসেবে পূর্ণ স্বচ্ছতার উদাহরণ রাখতে চায়। দলের অফিসিয়াল ওয়েবসাইটে মাসে একবার আর্থিক প্রতিবেদন প্রকাশ করা হবে।",
+            image: "📊🔍",
+            date: "১৫ মে, ২০২৬"
+        }
+    ];
+
+    function showAllNews() {
+        displayNews(newsData);
+        setActiveCat(null);
+    }
+
+    function filterNews(category) {
+        const filtered = newsData.filter(n => n.category === category);
+        displayNews(filtered);
+        setActiveCat(category);
+    }
+
+    function displayNews(arr) {
+        const grid = document.getElementById('newsGrid');
+        grid.innerHTML = '';
+        if(arr.length === 0) {
+            grid.innerHTML = '<div style="padding:40px; text-align:center;">খবর নেই, তবে শীঘ্রই আসছে!</div>';
+            return;
+        }
+        for(let i=0; i<arr.length; i++) {
+            const n = arr[i];
+            let catBangla = '';
+            if(n.category === 'vision') catBangla = '🌟 ভিশন ও নীতি';
+            else if(n.category === 'announcement') catBangla = '📢 দলীয় ঘোষণা';
+            else if(n.category === 'people') catBangla = '🤝 জনতা ও অভিযান';
+            else if(n.category === 'fun') catBangla = '😄 ফান কর্নার';
+            else catBangla = '📰 TJP খবর';
+
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            card.onclick = (function(id){ return function(){ showModal(id); }; })(n.id);
+            card.innerHTML = `
+                <div class="news-img">${n.image}</div>
+                <div class="news-content">
+                    <span class="news-cat">${catBangla}</span>
+                    <h3 class="news-title">${n.title}</h3>
+                    <p class="news-desc">${n.shortDesc}</p>
+                    <div class="news-date">📅 ${n.date}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    }
+
+    function showModal(id) {
+        const news = newsData.find(n => n.id === id);
+        if(news) {
+            document.getElementById('modalTitle').innerHTML = news.title;
+            document.getElementById('modalText').innerHTML = `
+                <div style="font-size:3rem; text-align:center;">${news.image}</div>
+                <p><strong>📅 ${news.date}</strong></p>
+                <p style="margin-top:20px; line-height:1.6;">${news.fullText}</p>
+                <hr>
+                <p style="color:#e31e24; margin-top:15px;">🇧🇩 TJP - জনতার দল, তাসনুম জনতা পার্টি 🇧🇩</p>
+            `;
+            document.getElementById('newsModal').style.display = 'flex';
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('newsModal').style.display = 'none';
+    }
+
+    function setActiveCat(category) {
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active-cat'));
+        if(category) {
+            const btns = document.querySelectorAll('.cat-btn');
+            let index = -1;
+            if(category === 'vision') index = 1;
+            else if(category === 'announcement') index = 2;
+            else if(category === 'people') index = 3;
+            else if(category === 'fun') index = 4;
+            if(index !== -1 && btns[index]) btns[index].classList.add('active-cat');
+        } else {
+            if(document.querySelectorAll('.cat-btn')[0]) document.querySelectorAll('.cat-btn')[0].classList.add('active-cat');
+        }
+    }
+
+    window.onclick = function(e) {
+        const modal = document.getElementById('newsModal');
+        if(e.target === modal) closeModal();
+    };
+    showAllNews();
+</script>
+</body>
+</html>
